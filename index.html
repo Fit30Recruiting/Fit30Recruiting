@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fit30 Recruiting — Know Where You Fit. Get Recruited.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F1D078;
+  --gold-dark: #A07830;
+  --gold-glow: rgba(201,168,76,0.15);
+  --gold-border: rgba(201,168,76,0.25);
+  --black: #040404;
+  --dark: #0A0A0A;
+  --card: #101010;
+  --card2: #141414;
+  --white: #F5F0E8;
+  --gray: #8A8278;
+  --border: rgba(201,168,76,0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* GRAIN */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.5;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;
+  background:rgba(4,4,4,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+.nav-logo img{height:52px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;
+  font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;
+  padding:11px 26px;text-decoration:none;
+  border:none;cursor:pointer;
+  transition:all 0.2s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.nav-cta:hover{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  box-shadow:0 4px 20px rgba(201,168,76,0.35);
+  transform:translateY(-1px);
+}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:130px 24px 80px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    linear-gradient(180deg,var(--black) 0%,var(--dark) 100%);
+}
+/* diagonal lines */
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,transparent 40px,
+      rgba(201,168,76,0.015) 40px,rgba(201,168,76,0.015) 41px
+    );
+}
+.hero-logo-mark{
+  position:relative;
+  width:min(320px,70vw);
+  margin:0 auto 32px;
+  filter:drop-shadow(0 0 40px rgba(201,168,76,0.2));
+  animation:heroFloat 4s ease-in-out infinite;
+}
+@keyframes heroFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+.hero-logo-mark img{width:100%;height:auto;display:block;}
+
+.hero-eyebrow{
+  position:relative;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.78rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(201,168,76,0.08);
+  border:1px solid rgba(201,168,76,0.25);
+  padding:6px 20px;margin-bottom:24px;display:inline-block;
+}
+
+.hero h1{
+  position:relative;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.2rem,8.5vw,7.5rem);
+  letter-spacing:5px;line-height:0.95;
+  color:var(--white);margin-bottom:8px;
+}
+.hero h1 .gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  position:relative;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1rem,2.2vw,1.4rem);
+  font-weight:400;color:var(--gray);
+  max-width:580px;margin:18px auto 36px;line-height:1.6;
+}
+.hero-sub strong{color:var(--white);font-weight:600;}
+
+.hero-cta-group{
+  position:relative;display:flex;gap:14px;
+  flex-wrap:wrap;justify-content:center;margin-bottom:56px;
+}
+
+.btn-gold{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;
+  padding:18px 42px;text-decoration:none;
+  transition:all 0.25s;position:relative;overflow:hidden;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-gold::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.btn-gold:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 35px rgba(201,168,76,0.45);
+}
+.btn-gold:hover::before{opacity:1;}
+
+.btn-outline{
+  display:inline-block;background:transparent;color:var(--white);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;
+  padding:18px 42px;
+  border:1px solid rgba(201,168,76,0.35);
+  text-decoration:none;transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+/* STATS */
+.hero-stats{
+  position:relative;display:flex;
+  border:1px solid var(--border);
+  background:rgba(16,16,16,0.9);
+  backdrop-filter:blur(10px);
+}
+.hstat{
+  padding:22px 44px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.hstat:last-child{border-right:none;}
+.hstat-n{
+  font-family:'Bebas Neue',sans-serif;font-size:2.6rem;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.hstat-l{
+  font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--gray);margin-top:4px;
+}
+
+/* MARQUEE */
+.marquee-wrap{
+  background:var(--card);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:20px 0;overflow:hidden;
+}
+.marquee-inner{
+  display:flex;gap:64px;
+  animation:marquee 30s linear infinite;white-space:nowrap;
+}
+.marquee-item{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;
+  font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gray);flex-shrink:0;
+}
+.marquee-item em{color:var(--gold);font-style:normal;margin-right:10px;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+.sp{padding:100px 0;}
+
+.label{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.72rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.stitle{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.2rem,4.5vw,3.8rem);
+  letter-spacing:2px;line-height:1.0;
+  color:var(--white);margin-bottom:16px;
+}
+.sbody{font-size:1rem;color:var(--gray);max-width:540px;line-height:1.75;}
+
+/* DIVIDER */
+.gold-rule{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin:20px 0;
+}
+
+/* PROBLEM GRID */
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px;
+}
+.pcol{background:var(--card);padding:44px 38px;}
+.pcol.sol{background:var(--card2);border:1px solid var(--border);}
+.pcol-label{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:28px;padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.pcol-label.r{color:#C0392B;}
+.pcol-label.g{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pitem{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:20px;font-size:0.95rem;color:var(--gray);line-height:1.55;
+}
+.pitem .ico{flex-shrink:0;margin-top:2px;}
+
+/* STEPS */
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px;
+}
+.step{background:var(--card);padding:36px 28px;position:relative;transition:background 0.2s;}
+.step:hover{background:var(--card2);}
+.step::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.step:hover::after{opacity:1;}
+.snum{
+  font-family:'Bebas Neue',sans-serif;font-size:3.5rem;
+  background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:14px;
+}
+.sico{font-size:1.6rem;margin-bottom:12px;}
+.step h3{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:1rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--white);margin-bottom:10px;
+}
+.step p{font-size:0.88rem;color:var(--gray);line-height:1.6;}
+
+/* DELIVERABLES */
+.deliv-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:60px;
+}
+.deliv{
+  background:var(--card);padding:34px;
+  display:flex;gap:18px;align-items:flex-start;
+  transition:background 0.2s;
+  border-left:2px solid transparent;
+  transition:all 0.2s;
+}
+.deliv:hover{background:var(--card2);border-left-color:var(--gold);}
+.dico{font-size:1.9rem;flex-shrink:0;}
+.deliv h3{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:1rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--white);margin-bottom:8px;
+}
+.deliv p{font-size:0.88rem;color:var(--gray);line-height:1.6;}
+
+/* TESTIMONIALS */
+.t-dark{
+  background:var(--dark);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.t-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;
+}
+.tcard{background:var(--card);padding:34px 30px;position:relative;}
+.tcard::before{
+  content:'"';position:absolute;top:16px;right:20px;
+  font-family:'Bebas Neue',sans-serif;font-size:5rem;
+  background:linear-gradient(135deg,rgba(201,168,76,0.12),transparent);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.tstars{
+  color:var(--gold);font-size:0.85rem;letter-spacing:3px;margin-bottom:14px;
+}
+.ttext{
+  font-size:0.95rem;color:var(--white);line-height:1.75;
+  margin-bottom:22px;font-style:italic;
+}
+.tauthor{display:flex;align-items:center;gap:12px;}
+.tavatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold-glow);
+  border:1px solid rgba(201,168,76,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));
+  color:var(--gold);flex-shrink:0;
+}
+.tname{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.95rem;letter-spacing:1px;color:var(--white);text-transform:uppercase;
+}
+.trole{font-size:0.78rem;color:var(--gray);}
+.tfeatured{
+  background:var(--card2);border:1px solid var(--border);
+  padding:46px;margin-top:2px;
+  display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;
+}
+.tfeat-avatar{
+  width:76px;height:76px;border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--gold);
+  background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.04));
+  flex-shrink:0;
+}
+.tfeat-text{
+  font-size:1.15rem;color:var(--white);font-style:italic;
+  line-height:1.75;margin-bottom:16px;
+}
+
+/* PRICING */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:60px;
+}
+.pcard{
+  background:var(--card);padding:46px 34px;
+  display:flex;flex-direction:column;position:relative;
+  transition:transform 0.25s;
+  border-top:2px solid transparent;
+}
+.pcard:hover{transform:translateY(-4px);}
+.pcard.feat{
+  background:var(--card2);
+  border-top:2px solid var(--gold);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  transform:translateY(-8px);z-index:2;
+}
+.pcard.feat:hover{transform:translateY(-12px);}
+.pbadge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  padding:5px 18px;white-space:nowrap;
+}
+.ptier{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:10px;
+}
+.pname{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;
+  letter-spacing:2px;color:var(--white);margin-bottom:6px;
+}
+.pprice{
+  font-family:'Bebas Neue',sans-serif;font-size:3.8rem;
+  color:var(--white);line-height:1;margin-bottom:4px;
+}
+.pprice sup{font-size:1.6rem;vertical-align:top;margin-top:10px;}
+.plabel{
+  font-size:0.82rem;color:var(--gray);
+  margin-bottom:26px;padding-bottom:26px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.pfeats{list-style:none;flex:1;margin-bottom:30px;}
+.pfeats li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.92rem;color:var(--gray);margin-bottom:13px;line-height:1.45;
+}
+.pfeats li .ck{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  flex-shrink:0;font-size:1rem;
+}
+.pfeats li .hl{color:var(--white);font-weight:600;}
+.pbtn{
+  display:block;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:0.95rem;letter-spacing:2px;text-transform:uppercase;
+  padding:16px;text-decoration:none;
+  transition:all 0.2s;cursor:pointer;border:none;width:100%;
+}
+.pbtn.outline{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(201,168,76,0.3);
+}
+.pbtn.outline:hover{border-color:var(--gold);color:var(--gold);}
+.pbtn.gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  color:var(--black);
+}
+.pbtn.gold:hover{
+  box-shadow:0 6px 28px rgba(201,168,76,0.4);
+  transform:translateY(-1px);
+}
+
+/* URGENCY */
+.urgency{
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.03));
+  border:1px solid rgba(201,168,76,0.2);
+  padding:22px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-top:56px;
+}
+.urgency-text{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;
+  font-weight:600;color:var(--white);
+}
+.urgency-text strong{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* TRUST BAR */
+.trust-bar{
+  background:var(--card);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:28px 0;
+}
+.trust-items{
+  display:flex;justify-content:center;gap:56px;flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:9px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;
+  font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);
+}
+.trust-item em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-size:1.05rem;
+}
+
+/* FAQ */
+.faq-list{margin-top:56px;max-width:780px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:1.1rem;letter-spacing:0.5px;text-align:left;
+  padding:22px 0;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:color 0.2s;
+}
+.faq-q:hover{color:var(--gold);}
+.faq-toggle{
+  font-size:1.3rem;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  transition:transform 0.3s;flex-shrink:0;margin-left:14px;
+}
+.faq-a{
+  display:none;padding:0 0 22px;
+  color:var(--gray);font-size:0.96rem;line-height:1.75;
+}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);}
+.faq-item.open .faq-q{color:var(--gold);}
+
+/* FINAL CTA */
+.final-cta{
+  text-align:center;padding:120px 24px;
+  background:var(--dark);position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:900px;height:900px;
+  background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.final-cta-logo{
+  width:min(240px,55vw);margin:0 auto 36px;
+  filter:drop-shadow(0 0 30px rgba(201,168,76,0.2));
+  position:relative;
+}
+.final-cta-logo img{width:100%;height:auto;display:block;}
+.final-cta h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,6.5vw,5.5rem);
+  letter-spacing:4px;line-height:1;
+  color:var(--white);margin-bottom:18px;position:relative;
+}
+.final-cta h2 span{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.final-cta p{
+  font-size:1.05rem;color:var(--gray);
+  max-width:480px;margin:0 auto 36px;position:relative;
+}
+
+/* FOOTER */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:48px 24px;text-align:center;
+}
+.footer-logo{
+  width:min(180px,45vw);margin:0 auto 20px;
+}
+.footer-logo img{width:100%;height:auto;display:block;}
+.footer-tagline{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:0.8rem;letter-spacing:4px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:16px;
+}
+footer p{font-size:0.85rem;color:var(--gray);line-height:1.7;max-width:480px;margin:0 auto 18px;}
+footer a{color:var(--gold);text-decoration:none;}
+.footer-links{
+  display:flex;justify-content:center;gap:24px;
+  font-size:0.78rem;color:var(--gray);
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.footer-links a{color:var(--gray);text-decoration:none;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:0.72rem;color:rgba(138,130,120,0.45);}
+
+/* STICKY */
+.sticky-cta{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:1rem;letter-spacing:2px;text-transform:uppercase;
+  text-align:center;padding:17px;text-decoration:none;
+}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.fi.v{opacity:1;transform:translateY(0);}
+.fi.d1{transition-delay:0.1s;}
+.fi.d2{transition-delay:0.2s;}
+.fi.d3{transition-delay:0.3s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:12px 20px;}
+  .nav-links{display:none;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .pricing-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;}
+  .pcard.feat{transform:none;}
+  .t-grid{grid-template-columns:1fr;}
+  .deliv-grid{grid-template-columns:1fr;}
+  .problem-grid{grid-template-columns:1fr;}
+  .tfeatured{grid-template-columns:1fr;gap:20px;padding:28px 22px;}
+  .hstat{border-right:none;border-bottom:1px solid var(--border);}
+  .hstat:last-child{border-bottom:none;}
+  .hero-stats{flex-direction:column;}
+  .sticky-cta{display:block;}
+}
+@media(max-width:600px){
+  .steps{grid-template-columns:1fr;}
+  .trust-items{gap:20px;}
+  .urgency{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <img src="./Fit30Recruiting.png" alt="Fit30 Recruiting">
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#testimonials">Results</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Get Evaluated →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-logo-mark fi">
+    <img src="./Fit30Recruiting.png" alt="Fit30 Recruiting">
+  </div>
+
+  <div class="hero-eyebrow fi d1">🏈 The #1 Film Evaluation Service for Serious Recruits</div>
+
+  <h1 class="fi d2">
+    KNOW WHERE<br>
+    YOU <span class="gold">FIT.</span><br>
+    GET RECRUITED.
+  </h1>
+
+  <p class="hero-sub fi d3">
+    Stop wasting time at the wrong camps.<br>
+    <strong>We evaluate your film and match you to 30 schools — the right ones, at the right level — in 72 hours.</strong>
+  </p>
+
+  <div class="hero-cta-group fi">
+    <a href="#pricing" class="btn-gold">Get My Film Evaluated — From $197</a>
+    <a href="#how-it-works" class="btn-outline">See How It Works</a>
+  </div>
+
+  <div class="hero-stats fi">
+    <div class="hstat">
+      <div class="hstat-n">30</div>
+      <div class="hstat-l">Schools Matched</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">72hr</div>
+      <div class="hstat-l">Turnaround</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">$197</div>
+      <div class="hstat-l">Starts At</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">85%</div>
+      <div class="hstat-l">Less Than NCSA</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <div class="marquee-item"><em>⚠</em> Most families waste $2,000+ on the wrong camps</div>
+    <div class="marquee-item"><em>⚠</em> NCSA charges $4,200 — and never watches your film</div>
+    <div class="marquee-item"><em>⚠</em> Coaches recruit off film — not profile pages</div>
+    <div class="marquee-item"><em>⚠</em> 80% of recruits are targeting the wrong level</div>
+    <div class="marquee-item"><em>⚠</em> Junior year is your most critical recruiting window</div>
+    <div class="marquee-item"><em>⚠</em> Most families waste $2,000+ on the wrong camps</div>
+    <div class="marquee-item"><em>⚠</em> NCSA charges $4,200 — and never watches your film</div>
+    <div class="marquee-item"><em>⚠</em> Coaches recruit off film — not profile pages</div>
+    <div class="marquee-item"><em>⚠</em> 80% of recruits are targeting the wrong level</div>
+    <div class="marquee-item"><em>⚠</em> Junior year is your most critical recruiting window</div>
+  </div>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="sp">
+  <div class="container">
+    <div class="fi">
+      <div class="label">The Problem We Solve</div>
+      <h2 class="stitle">MOST RECRUITING ADVICE<br>IS COSTING YOU</h2>
+      <div class="gold-rule"></div>
+      <p class="sbody">Families spend thousands chasing schools that will never offer their son — because nobody actually evaluated the film and told them the truth.</p>
+    </div>
+
+    <div class="problem-grid fi">
+      <div class="pcol">
+        <div class="pcol-label r">❌ Without Fit30 Recruiting</div>
+        <div class="pitem"><span class="ico">❌</span> Paying $1,300–$4,200/yr for a profile platform that never watches film</div>
+        <div class="pitem"><span class="ico">❌</span> Attending camps at schools that are the wrong level for your talent</div>
+        <div class="pitem"><span class="ico">❌</span> Sending hundreds of generic emails coaches immediately ignore</div>
+        <div class="pitem"><span class="ico">❌</span> Getting advice from someone who has never coached college football</div>
+        <div class="pitem"><span class="ico">❌</span> Targeting D1 when D2 is the perfect fit — or underselling yourself</div>
+        <div class="pitem"><span class="ico">❌</span> Wasting junior year — the most critical recruiting window of your career</div>
+      </div>
+      <div class="pcol sol">
+        <div class="pcol-label g">✅ With Fit30 Recruiting</div>
+        <div class="pitem"><span class="ico">✅</span> A real football evaluator grades your film against college standards</div>
+        <div class="pitem"><span class="ico">✅</span> 30 schools matched to your exact film grade AND GPA</div>
+        <div class="pitem"><span class="ico">✅</span> Reach, Target & List schools — so you know exactly where to focus</div>
+        <div class="pitem"><span class="ico">✅</span> Camp recommendations matched to YOUR level — no wasted entry fees</div>
+        <div class="pitem"><span class="ico">✅</span> A 30-day recruiting action plan — week by week, step by step</div>
+        <div class="pitem"><span class="ico">✅</span> All for $197 — 85% less than NCSA. 10× more valuable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sp" id="how-it-works" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="fi" style="text-align:center;">
+      <div class="label" style="display:block;text-align:center;">Simple. Fast. Honest.</div>
+      <h2 class="stitle" style="text-align:center;">HOW IT WORKS</h2>
+      <p class="sbody" style="margin:14px auto 0;text-align:center;">From film link to your full recruiting plan — in 72 hours or less.</p>
+    </div>
+    <div class="steps fi">
+      <div class="step">
+        <div class="snum">01</div>
+        <div class="sico">📋</div>
+        <h3>Fill Out the Intake Form</h3>
+        <p>GPA, height, weight, 40 time, position, and preferred region. Takes 5 minutes. Powered by Google Forms.</p>
+      </div>
+      <div class="step">
+        <div class="snum">02</div>
+        <div class="sico">🎬</div>
+        <h3>Submit Your Film</h3>
+        <p>Share your Hudl link or any game film you have. Full game film is best — but we work with what you've got.</p>
+      </div>
+      <div class="step">
+        <div class="snum">03</div>
+        <div class="sico">🔍</div>
+        <h3>We Evaluate & Match</h3>
+        <p>Our evaluators grade your film against real college recruiting standards and match you to 30 schools across all levels.</p>
+      </div>
+      <div class="step">
+        <div class="snum">04</div>
+        <div class="sico">🏆</div>
+        <h3>Receive Your Full Report</h3>
+        <p>Your complete evaluation, 30-school list, camp priorities, and 30-day recruiting action plan — delivered in 72 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="sp">
+  <div class="container">
+    <div class="fi">
+      <div class="label">Every Order Includes</div>
+      <h2 class="stitle">YOUR COMPLETE<br>RECRUITING PACKAGE</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="deliv-grid fi">
+      <div class="deliv">
+        <div class="dico">📊</div>
+        <div>
+          <h3>Film Evaluation Report</h3>
+          <p>A detailed breakdown of your strengths, areas to improve, and the college level you're suited to play. Honest. Clear. Actionable.</p>
+        </div>
+      </div>
+      <div class="deliv">
+        <div class="dico">🏫</div>
+        <div>
+          <h3>30-School Matched List</h3>
+          <p>Personalized schools across Reach, Target, and List tiers — matched to your film grade AND your academic profile. No guessing.</p>
+        </div>
+      </div>
+      <div class="deliv">
+        <div class="dico">🏕️</div>
+        <div>
+          <h3>Camp Dates & Priorities</h3>
+          <p>The specific camps you should attend from your 30-school list, ranked by opportunity so you maximize every dollar spent.</p>
+        </div>
+      </div>
+      <div class="deliv">
+        <div class="dico">📅</div>
+        <div>
+          <h3>30-Day Recruiting Action Plan</h3>
+          <p>A week-by-week roadmap of exactly what to do after you receive your report — so you never wonder "what's next?"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sp t-dark" id="testimonials">
+  <div class="container">
+    <div class="fi" style="text-align:center;">
+      <div class="label" style="display:block;text-align:center;">Real Families. Real Results.</div>
+      <h2 class="stitle" style="text-align:center;">WHAT PARENTS ARE SAYING</h2>
+    </div>
+
+    <div class="t-grid fi">
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">"We spent $2,400 with NCSA and got a profile page. Fit30 watched my son's film, gave us an honest evaluation, and matched him to 30 schools in 48 hours. We got a call from his target school two weeks after sending emails. Worth every penny."</p>
+        <div class="tauthor">
+          <div class="tavatar">MT</div>
+          <div>
+            <div class="tname">Marcus T.</div>
+            <div class="trole">Father of a DB — Class of 2027 | Houston, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">"My son was convinced he was D1. Fit30 evaluated his film honestly, told us D2 was his level, gave us 30 D2 schools, and he now has 4 offers from that exact list. The honest evaluation was the best thing that ever happened to his recruiting."</p>
+        <div class="tauthor">
+          <div class="tavatar">LJ</div>
+          <div>
+            <div class="tname">Lisa J.</div>
+            <div class="trole">Mother of a WR — Class of 2026 | Dallas, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="ttext">"I upgraded to Pro and the coach contact list alone was worth $300. I emailed all 30 schools in one week using the templates. Had 6 coaches respond in the first 10 days. My son hadn't heard from a single coach before this."</p>
+        <div class="tauthor">
+          <div class="tavatar">DC</div>
+          <div>
+            <div class="tname">Derrick C.</div>
+            <div class="trole">Father of an OL — Class of 2027 | San Antonio, TX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tfeatured fi">
+      <div class="tfeat-avatar">KR</div>
+      <div>
+        <div class="tstars">★★★★★</div>
+        <p class="tfeat-text">"The Concierge package was the best investment in my son's recruiting. We got on a Zoom call, they reviewed his film in detail, told us exactly what coaches at the D2 level look for at his position, and helped us prioritize 5 camps from his list. He has two offers and three more schools showing serious interest. I tell every football parent I know — stop paying NCSA and call Fit30."</p>
+        <div class="tname">Kevin R. — Father of a Safety | Conroe, TX</div>
+        <div class="trole" style="margin-top:4px;">Concierge Package · Son committed D2 · Class of 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sp" id="pricing">
+  <div class="container">
+    <div class="fi" style="text-align:center;">
+      <div class="label" style="display:block;text-align:center;">Choose Your Package</div>
+      <h2 class="stitle" style="text-align:center;">TRANSPARENT PRICING.<br>NO SUBSCRIPTIONS. NO GAMES.</h2>
+      <p class="sbody" style="text-align:center;margin:14px auto 0;">One-time payment. No hidden fees. Secure checkout via Stripe.</p>
+    </div>
+
+    <div class="pricing-grid fi">
+
+      <!-- BASE -->
+      <div class="pcard">
+        <div class="ptier">Fit30 Starter</div>
+        <div class="pname">BASE</div>
+        <div class="pprice"><sup>$</sup>197</div>
+        <div class="plabel">One-time · Delivered in 72 hours</div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> Full film evaluation &amp; grade</li>
+          <li><span class="ck">✓</span> 30-school matched list (Reach / Target / List)</li>
+          <li><span class="ck">✓</span> Academic + athletic fit analysis</li>
+          <li><span class="ck">✓</span> Priority camp recommendations</li>
+          <li><span class="ck">✓</span> 30-day recruiting action plan</li>
+          <li><span class="ck">✓</span> 72-hour delivery</li>
+        </ul>
+        <a href="https://buy.stripe.com/YOUR_BASE_LINK" class="pbtn outline" target="_blank">Get Started — $197</a>
+      </div>
+
+      <!-- PRO FEATURED -->
+      <div class="pcard feat">
+        <div class="pbadge">⭐ Most Popular</div>
+        <div class="ptier">Fit30 Pro</div>
+        <div class="pname">PRO</div>
+        <div class="pprice"><sup>$</sup>297</div>
+        <div class="plabel">One-time · Delivered in 72 hours</div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> <span class="hl">Everything in Base, PLUS:</span></li>
+          <li><span class="ck">✓</span> <span class="hl">Direct coach contact list</span> — Name, email &amp; Twitter for all 30 schools</li>
+          <li><span class="ck">✓</span> <span class="hl">Done-for-you email templates</span> — Intro, follow-up &amp; post-camp scripts</li>
+          <li><span class="ck">✓</span> <span class="hl">Camp priority ranking</span> — Top 5–8 camps by opportunity</li>
+          <li><span class="ck">✓</span> Recruiting bio/profile template</li>
+          <li><span class="ck">✓</span> Highlight film checklist</li>
+        </ul>
+        <a href="https://buy.stripe.com/YOUR_PRO_LINK" class="pbtn gold" target="_blank">Get Pro — $297</a>
+      </div>
+
+      <!-- CONCIERGE -->
+      <div class="pcard">
+        <div class="ptier">Fit30 Concierge</div>
+        <div class="pname">CONCIERGE</div>
+        <div class="pprice"><sup>$</sup>497</div>
+        <div class="plabel">One-time · Priority attention</div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> <span class="hl">Everything in Pro, PLUS:</span></li>
+          <li><span class="ck">✓</span> <span class="hl">30-min 1-on-1 strategy call</span> via Zoom or phone</li>
+          <li><span class="ck">✓</span> <span class="hl">Personal film critique</span> — position-specific feedback</li>
+          <li><span class="ck">✓</span> <span class="hl">3 rounds of email review</span> — we proof before you send</li>
+          <li><span class="ck">✓</span> 30-day follow-up support</li>
+          <li><span class="ck">✓</span> Priority 48-hour delivery</li>
+        </ul>
+        <a href="https://buy.stripe.com/YOUR_CONCIERGE_LINK" class="pbtn outline" target="_blank">Get Concierge — $497</a>
+      </div>
+
+    </div>
+
+    <div class="urgency fi">
+      <div class="urgency-text">⚡ <strong>Summer camp season is NOW.</strong> Coaches are building recruiting boards this week. Every week you wait is a week coaches are evaluating someone else's son.</div>
+      <a href="https://buy.stripe.com/YOUR_BASE_LINK" class="btn-gold" style="white-space:nowrap;" target="_blank">Start Today →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item"><em>🔒</em> Secure Checkout via Stripe</div>
+      <div class="trust-item"><em>⚡</em> 72-Hour Delivery</div>
+      <div class="trust-item"><em>🏈</em> Real Film Evaluators</div>
+      <div class="trust-item"><em>📋</em> 30 Personalized Schools</div>
+      <div class="trust-item"><em>💯</em> Satisfaction Guaranteed</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="sp" style="background:var(--dark);">
+  <div class="container">
+    <div class="fi">
+      <div class="label">Got Questions?</div>
+      <h2 class="stitle">FREQUENTLY ASKED<br>QUESTIONS</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="faq-list fi">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What level of film do I need to submit? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Full game film is ideal, but we work with whatever you have — Hudl links, MaxPreps, YouTube, or a Google Drive folder. The more film the better. If you only have a highlight video, note that in the intake form and we'll evaluate what we have.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How is Fit30 different from NCSA or Hudl Recruit? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">NCSA charges $1,300–$4,200 for a profile platform and phone calls — they never watch your film and grade your ability. Hudl Recruit is a profile tool. Fit30 is the only service that delivers a real film evaluation plus 30 schools matched to your actual ability level, for a one-time flat fee with zero subscriptions.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How fast will I receive my report? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">All orders are delivered within 72 hours of receiving your completed intake form and film. Concierge clients receive priority 48-hour delivery. You'll receive everything via email in a clean, organized format.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What if my son is only a sophomore — is it too early? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">No — sophomore year is actually the perfect time to start. The evaluation tells you what level you're at AND what you need to do to reach the next level. Starting early means you have time to act on the recommendations before junior year — the most critical recruiting window.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What college levels do you evaluate for? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">We evaluate for all levels — FBS (D1), FCS (D1-AA), Division II, Division III, NAIA, and JUCO. Your 30-school list will be calibrated to your actual film grade, not where you hope to play.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is there a money-back guarantee? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Yes. If you receive your evaluation and feel it did not deliver what was promised, contact us within 7 days and we'll make it right. We stand behind our product completely.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I submit my intake form after purchasing? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">After checkout, you'll receive a confirmation email with a link to our Google intake form. Fill it out with your player's GPA, height, weight, 40 time, position, geographic preference, and Hudl/film link. That's all we need to get started.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-logo">
+    <img src="./Fit30Recruiting.png" alt="Fit30 Recruiting">
+  </div>
+  <h2>STOP GUESSING.<br><span>START KNOWING.</span></h2>
+  <p>Coaches at your 30 schools are watching film right now. Don't let it be someone else's son.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="#pricing" class="btn-gold">Get My Evaluation — Starting at $197</a>
+  </div>
+  <p style="margin-top:22px;font-size:0.83rem;color:var(--gray);">🔒 Secure checkout via Stripe &nbsp;·&nbsp; 72-hour delivery &nbsp;·&nbsp; One-time payment &nbsp;·&nbsp; No subscriptions</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="./Fit30Recruiting.png" alt="Fit30 Recruiting">
+  </div>
+  <div class="footer-tagline">Know Where You Fit. Get Recruited.</div>
+  <p>Real film evaluations. Honest school matching. A plan that actually works.<br>Powered by people who know football recruiting — not algorithm profiles.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="mailto:info@fit30recruiting.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Fit30 Recruiting. All rights reserved. Payments processed securely by Stripe.</div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<a href="#pricing" class="sticky-cta">Get My Evaluation — $197 →</a>
+
+<script>
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v');});
+},{threshold:0.08});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+// trigger visible for hero items on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.hero .fi').forEach(el=>{
+    setTimeout(()=>el.classList.add('v'),100);
+  });
+});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav').style.boxShadow=
+    window.scrollY>50?'0 4px 30px rgba(0,0,0,0.7)':'none';
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-78,behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
